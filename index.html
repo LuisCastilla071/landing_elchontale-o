@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Chontaleño | Restaurante de Asados y Carne Asada en Juigalpa, Chontales</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#c2410c', // amber-800 (Marrón/dorado para parrilla)
+                        secondary: '#d97706', // amber-600
+                        accent: '#f59e0b', // amber-400
+                        background: '#faf5f0', // cream claro
+                        surface: '#ffffff',
+                        text: '#334155', // slate-700
+                        heading: '#0f172a' // slate-900
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #f8fafc; color: #334155; }
+        
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Poppins', sans-serif;
+            color: #0f172a;
+        }
+
+        .btn-primary {
+            background-color: #c2410c; 
+            color: #ffffff;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 14px rgba(194, 65, 12, 0.3);
+        }
+        .btn-primary:hover {
+            background-color: #9a3412;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(194, 65, 12, 0.4);
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 50;
+            transition: transform 0.3s ease;
+            animation: pulse-green 2s infinite;
+        }
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            animation: none;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .grilled-pattern {
+            background-image: radial-gradient(#c2410c 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.04;
+        }
+
+        #success-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        #success-modal.active { display: flex; }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <nav class="fixed w-full z-40 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary text-xl">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <span class="font-heading font-bold text-2xl text-heading">El <span class="text-primary">Chontaleño</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#menu" class="text-text hover:text-primary font-medium transition-colors">Menú</a>
+                    <a href="#galeria" class="text-text hover:text-primary font-medium transition-colors">Galería</a>
+                    <a href="#por-que" class="text-text hover:text-primary font-medium transition-colors">Por Qué</a>
+                    <a href="#contacto" class="text-text hover:text-primary font-medium transition-colors">Contacto</a>
+                    <div class="flex items-center gap-2 text-text font-medium border-l border-gray-200 pl-6">
+                        <i class="fa-solid fa-phone text-primary"></i>
+                        <span>8354-3872</span>
+                    </div>
+                    <a href="https://wa.me/50583543872?text=Hola,%20quisiera%20hacer%20una%20reserva%20en%20El%20Chontaleño." target="_blank" class="btn-primary text-sm px-6 py-2">
+                        Hacer Reserva
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-heading focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="#menu" class="mobile-link block px-3 py-3 text-text font-medium hover:bg-gray-50 rounded-lg">Menú</a>
+                <a href="#galeria" class="mobile-link block px-3 py-3 text-text font-medium hover:bg-gray-50 rounded-lg">Galería de Asados</a>
+                <a href="#por-que" class="mobile-link block px-3 py-3 text-text font-medium hover:bg-gray-50 rounded-lg">Por Qué Nosotros</a>
+                <a href="#contacto" class="mobile-link block px-3 py-3 text-text font-medium hover:bg-gray-50 rounded-lg">Contacto</a>
+                <a href="https://wa.me/50583543872" target="_blank" class="block w-full text-center mt-4 bg-primary text-white font-bold py-3 rounded-lg">
+                    <i class="fa-brands fa-whatsapp mr-2"></i> Ordenar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <a href="https://wa.me/50583543872?text=Hola,%20quisiera%20hacer%20un%20pedido%20en%20El%20Chontaleño." target="_blank" class="floating-whatsapp" aria-label="Ordenar por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <main class="pt-20">
+
+        <section class="relative bg-background overflow-hidden min-h-[90vh] flex items-center">
+            <div class="absolute inset-0 grilled-pattern z-0"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-12 lg:py-0">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    
+                    <div class="w-full lg:w-1/2" data-aos="fade-right">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-secondary font-medium text-sm mb-6">
+                            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            Comida Chontaleña Auténtica en Juigalpa
+                        </div>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                            Asados al fuego,<br>sabor <span class="text-primary">chontaleño.</span>
+                        </h1>
+                        <p class="text-lg text-text/80 mb-8 max-w-lg leading-relaxed">
+                            En El Chontaleño preparamos la mejor carne asada con recetas tradicionales. Especializados en asados, carnes a la parrilla y platos a la carta con ingredientes frescos.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="https://wa.me/50583543872" target="_blank" class="btn-primary py-4 text-lg w-full sm:w-auto">
+                                <i class="fa-regular fa-calendar-check"></i> Hacer Reserva
+                            </a>
+                            <a href="#menu" class="bg-white text-heading border border-gray-200 hover:border-primary hover:text-primary px-8 py-4 rounded-full font-bold transition-all text-center w-full sm:w-auto">
+                                Ver Menú
+                            </a>
+                        </div>
+    
+                        <div class="mt-10 flex items-center gap-6 pt-8 border-t border-gray-200">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-fire text-2xl text-primary"></i>
+                                <span class="text-sm font-medium text-text">Parrilla<br>Artesanal</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-leaf text-2xl text-primary"></i>
+                                <span class="text-sm font-medium text-text">Ingredientes<br>Frescos</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full lg:w-1/2 relative" data-aos="fade-left">
+                        <div class="absolute -inset-4 bg-primary/20 rounded-full blur-3xl opacity-50 z-0"></div>
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" alt="Carne asada premium El Chontaleño" class="rounded-3xl shadow-2xl relative z-10 w-full object-cover h-[500px] border-4 border-white">
+                        
+                        <div class="absolute bottom-8 -left-8 bg-white p-4 rounded-2xl shadow-xl z-20 flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 text-xl">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-text/60 font-medium">Clientes Satisfechos</p>
+                                <p class="font-heading font-bold text-lg">Sabor 5 Estrellas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="py-24 bg-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-primary font-bold tracking-wider uppercase text-sm mb-2">Especialidades</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold">Nuestro Menú</h3>
+                    <div class="w-20 h-1 bg-primary mx-auto mt-6 rounded-full"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-background rounded-2xl p-8 hover:shadow-xl transition-all border border-gray-100 group" data-aos="fade-up" data-aos-delay="0">
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-primary text-3xl mb-6 shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Carne Asada</h4>
+                        <p class="text-text/70 text-sm leading-relaxed mb-4">Cortes premium asados a la parrilla con leña. Acompañados con plátanos maduros, queso fresco y tortillas.</p>
+                    </div>
+                    
+                    <div class="bg-background rounded-2xl p-8 hover:shadow-xl transition-all border border-gray-100 group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-primary text-3xl mb-6 shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Especialidades a la Carta</h4>
+                        <p class="text-text/70 text-sm leading-relaxed mb-4">Chuletas, costillas ahumadas, pollo a la parrilla y otras delicias preparadas al instante con recetas tradicionales.</p>
+                    </div>
+
+                    <div class="bg-background rounded-2xl p-8 hover:shadow-xl transition-all border border-gray-100 group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-primary text-3xl mb-6 shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-bowl-food"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Viandas Chontaleñas</h4>
+                        <p class="text-text/70 text-sm leading-relaxed mb-4">Casados con gallo pinto, yuca con chicharrón, huevos rancheros y las más auténticas comidas tradicionales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="py-24 bg-background relative overflow-hidden">
+            <div class="absolute inset-0 grilled-pattern z-0"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-primary font-bold tracking-wider uppercase text-sm mb-2">Galería Visual</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold">Nuestros Deliciosos Asados</h3>
+                    <p class="text-text/70 mt-4 max-w-2xl mx-auto">Descubre la variedad y calidad de nuestras carnes asadas a la parrilla con leña. Cada imagen cuenta la historia de nuestro compromiso con la excelencia gastronómica chontaleña.</p>
+                    <div class="w-20 h-1 bg-primary mx-auto mt-6 rounded-full"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <div class="relative group overflow-hidden rounded-2xl shadow-lg h-72" data-aos="fade-up" data-aos-delay="0">
+                        <img src="https://images.unsplash.com/photo-1508615263227-c5d58c1e5821?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Carne Asada Premium" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <p class="text-white font-bold text-lg">Carne Asada Premium</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl shadow-lg h-72" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Costillas Ahumadas al Carbón" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <p class="text-white font-bold text-lg">Costillas Ahumadas</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl shadow-lg h-72" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1632158929962-a929c9e87570?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHBvbGxvJTIwYXNhZG98ZW58MHx8MHx8fDA%3D" alt="Parrillada Mixta Especial" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <p class="text-white font-bold text-lg">Parrillada Mixta</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl shadow-lg h-72" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://images.unsplash.com/photo-1712579733874-c3a79f0f9d12?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8cG9sbG8lMjBhc2Fkb3xlbnwwfHwwfHx8MA%3D%3D" alt="Pollo a la Parrilla" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <p class="text-white font-bold text-lg">Pollo a la Parrilla</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl shadow-lg h-72" data-aos="fade-up" data-aos-delay="0">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2FybmUlMjBhc2FkYXxlbnwwfHwwfHx8MA%3D%3D" alt="Selección Mixta de Carnes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <p class="text-white font-bold text-lg">Selección Mixta</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl shadow-lg h-72" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1652209898504-ea7f96b44580?q=80&w=786&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Chuletas Jugosas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <p class="text-white font-bold text-lg">Chuletas Jugosas</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl shadow-lg h-72" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?auto=format&fit=crop&w=600&q=80" alt="Asado Completo Tradicional" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <p class="text-white font-bold text-lg">Asado Completo</p>
+                        </div>
+                    </div>
+
+                    <div class="relative group overflow-hidden rounded-2xl shadow-lg h-72" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=600&q=80" alt="Costillas Premium BBQ" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <p class="text-white font-bold text-lg">Costillas Premium</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-16">
+                    <p class="text-text/70 mb-6 text-lg">¿Te antojas de probar nuestros deliciosos asados?</p>
+                    <a href="https://wa.me/50583543872?text=Hola,%20me%20encanta%20la%20galer%C3%ADa%20de%20asados.%20Quisiera%20hacer%20una%20reserva%20o%20un%20pedido." target="_blank" class="btn-primary py-4 text-lg px-8">
+                        <i class="fa-brands fa-whatsapp mr-2"></i> Pedir Ahora
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="por-que" class="py-24 bg-heading text-white relative overflow-hidden">
+            <div class="absolute inset-0 z-0 opacity-10 grilled-pattern"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="w-full lg:w-1/2" data-aos="fade-right">
+                        <h2 class="text-primary font-bold tracking-wider uppercase text-sm mb-2">El Chontaleño</h2>
+                        <h3 class="text-3xl md:text-5xl font-bold mb-8 text-white">¿Por qué elegirnos?</h3>
+                        
+                        <div class="mb-8 p-6 bg-white/10 rounded-2xl border border-primary/30">
+                            <p class="text-gray-200 text-lg mb-4"><strong>Sabor Tradicional</strong></p>
+                            <p class="text-gray-300 mb-4">Un espacio donde la tradición chontaleña y nicaragüense se transforma en una experiencia única.</p>
+                            <p class="text-gray-300 text-xl font-bold italic">No es solo comida, es identidad, cultura y una experiencia que vas a querer vivir.</p>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary shrink-0 mt-1">
+                                    <i class="fa-solid fa-fire text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-white mb-2">Parrilla Artesanal</h4>
+                                    <p class="text-gray-300">Cocinamos con leña para darle ese sabor auténtico y ahumado característico de la verdadera carne asada chontaleña.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary shrink-0 mt-1">
+                                    <i class="fa-solid fa-leaf text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-white mb-2">Ingredientes Frescos</h4>
+                                    <p class="text-gray-300">Utilizamos solamente ingredientes frescos y de calidad premium. Sin conservantes, solo sabor natural.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary shrink-0 mt-1">
+                                    <i class="fa-solid fa-handshake text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-white mb-2">Trato Familiar</h4>
+                                    <p class="text-gray-300">Te tratamos como familia. Aquí no eres cliente, eres parte de nuestra comunidad gastronómica.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full lg:w-1/2 relative" data-aos="zoom-in">
+                        <img src="https://plus.unsplash.com/premium_photo-1661310177352-f586bf23a403?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Asador Chontaleño" class="rounded-3xl shadow-2xl border border-gray-700">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="py-24 bg-background">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col lg:flex-row border border-gray-100">
+                    
+                    <div class="w-full lg:w-1/3 bg-primary p-10 text-white flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-8 text-white">Contáctanos</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <i class="fa-solid fa-location-dot text-2xl mt-1 opacity-80"></i>
+                                    <div>
+                                        <h4 class="font-bold text-lg">Ubicación</h4>
+                                        <p class="text-white/80 mt-1">Costado norte de la barrera, 1 cuadra al este. Juigalpa, Chontales.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <i class="fa-solid fa-phone text-2xl mt-1 opacity-80"></i>
+                                    <div>
+                                        <h4 class="font-bold text-lg">Pedidos y Reservas</h4>
+                                        <p class="text-white/80 mt-1">8354-3872 / +505 8354 3872</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <i class="fa-solid fa-envelope text-2xl mt-1 opacity-80"></i>
+                                    <div>
+                                        <h4 class="font-bold text-lg">Correo Electrónico</h4>
+                                        <p class="text-white/80 mt-1">elchontaleno@gmail.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full lg:w-2/3 p-10">
+                        <h3 class="text-2xl font-bold mb-2">Hacer una Reserva</h3>
+                        <p class="text-text/70 mb-8">Completa el formulario y nos pondremos en contacto para confirmar tu reserva.</p>
+                        
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-text mb-2">Nombre Completo</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors bg-background">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-text mb-2">Teléfono / WhatsApp</label>
+                                    <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors bg-background">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-text mb-2">Tipo de Pedido</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors bg-background">
+                                    <option>Reserva para Comer en Local</option>
+                                    <option>Pedido para Llevar</option>
+                                    <option>Eventos y Catering</option>
+                                    <option>Consulta / Otro</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary w-full py-4 text-lg">
+                                Enviar Solicitud <i class="fa-solid fa-fire"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-heading text-white pt-16 pb-8 border-t-4 border-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b border-gray-700 pb-8">
+                <div class="flex items-center gap-2 mb-6 md:mb-0">
+                    <i class="fa-solid fa-fire text-2xl text-primary"></i>
+                    <span class="font-heading font-bold text-2xl text-white">El <span class="text-primary">Chontaleño</span></span>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="https://wa.me/50583543872?text=Hola,%20quiero%20hacer%20un%20pedido." target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="text-center md:text-left flex flex-col md:flex-row justify-between text-gray-400 text-sm">
+                <p>&copy; 2026 Restaurante El Chontaleño. Juigalpa, Chontales. Nicaragua.</p>
+                <p class="mt-2 md:mt-0">Asados al fuego, sabor chontaleño.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="success-modal">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center mx-4 relative transform scale-95 transition-transform duration-300">
+            <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-heading mb-2">¡Solicitud Recibida!</h3>
+            <p class="text-text/70 mb-6">Gracias por tu interés. Nos pondremos en contacto pronto para confirmar tu reserva.</p>
+            <button id="close-modal-btn" class="btn-primary w-full">Entendido</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Form Submission Modal
+        const contactForm = document.getElementById('contact-form');
+        const successModal = document.getElementById('success-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            successModal.classList.add('active');
+            setTimeout(() => {
+                successModal.querySelector('div').classList.remove('scale-95');
+                successModal.querySelector('div').classList.add('scale-100');
+            }, 10);
+            contactForm.reset();
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            successModal.querySelector('div').classList.remove('scale-100');
+            successModal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => {
+                successModal.classList.remove('active');
+            }, 200);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
